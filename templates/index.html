@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101523">
+    <title>CodeCraft — AI Code Generator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="CodeCraft home">
+          <span class="brand-mark" aria-hidden="true">&lt;/&gt;</span>
+          <span>codecraft<span class="brand-dot">.</span></span>
+        </a>
+        <span class="topbar-note"><span class="status-dot"></span> Your AI coding companion</span>
+      </header>
+
+      <main>
+        <section class="hero" aria-labelledby="page-title">
+          <div class="eyebrow"><span class="sparkle" aria-hidden="true">✦</span> FROM IDEA TO CODE</div>
+          <h1 id="page-title">What would you like<br>to <span>build today?</span></h1>
+          <p class="hero-copy">Describe your idea in plain English. Get clean, understandable code with an explanation to help you learn.</p>
+        </section>
+
+        <section class="workspace" aria-label="Code generator">
+          <form id="generator-form">
+            <label class="field-label" for="task">YOUR IDEA</label>
+            <div class="prompt-wrap">
+              <textarea id="task" name="task" maxlength="2000" minlength="10" required
+                placeholder="e.g. Make a Python program that asks for a number and tells me if it is even or odd..."
+                aria-describedby="prompt-hint"></textarea>
+              <div class="prompt-footer">
+                <span id="prompt-hint">Be specific about what you want your program to do.</span>
+                <span class="character-count"><span id="character-count">0</span> / 2000</span>
+              </div>
+            </div>
+
+            <div class="options-row">
+              <div class="select-field">
+                <label class="field-label" for="language">LANGUAGE</label>
+                <div class="select-wrap">
+                  <select id="language" name="language">
+                    <option value="python">🐍 &nbsp; Python</option>
+                    <option value="javascript">🟨 &nbsp; JavaScript</option>
+                    <option value="typescript">🔷 &nbsp; TypeScript</option>
+                    <option value="java">☕ &nbsp; Java</option>
+                    <option value="c">🔹 &nbsp; C</option>
+                    <option value="cpp">🔹 &nbsp; C++</option>
+                    <option value="csharp">🟣 &nbsp; C#</option>
+                    <option value="go">🐹 &nbsp; Go</option>
+                    <option value="rust">🦀 &nbsp; Rust</option>
+                    <option value="html_css">🌐 &nbsp; HTML + CSS</option>
+                  </select>
+                  <span class="select-chevron" aria-hidden="true">⌄</span>
+                </div>
+              </div>
+              <div class="select-field">
+                <label class="field-label" for="difficulty">DIFFICULTY</label>
+                <div class="select-wrap">
+                  <select id="difficulty" name="difficulty">
+                    <option value="beginner">Beginner</option>
+                    <option value="intermediate">Intermediate</option>
+                    <option value="advanced">Advanced</option>
+                  </select>
+                  <span class="select-chevron" aria-hidden="true">⌄</span>
+                </div>
+              </div>
+            </div>
+
+            <button id="generate-button" class="generate-button" type="submit">
+              <span class="button-label">Generate my code</span>
+              <span class="button-arrow" aria-hidden="true">→</span>
+            </button>
+          </form>
+
+          <div id="message" class="message" role="status" aria-live="polite" hidden></div>
+
+          <section id="result" class="result" aria-label="Generated result" hidden>
+            <div class="result-heading">
+              <div>
+                <span class="field-label">YOUR RESULT</span>
+                <h2>Ready to explore</h2>
+              </div>
+              <button id="download-button" class="text-button" type="button" aria-label="Download code as a file">↓ <span>Download</span></button>
+            </div>
+            <div class="code-panel">
+              <div class="code-toolbar">
+                <span class="code-language"><span class="code-dot"></span><span id="result-language">Python</span></span>
+                <button id="copy-button" class="copy-button" type="button">▢ <span>Copy code</span></button>
+              </div>
+              <pre><code id="generated-code"></code></pre>
+            </div>
+            <div class="explanation-panel">
+              <span class="explanation-icon" aria-hidden="true">✦</span>
+              <div>
+                <h3>How it works</h3>
+                <p id="explanation"></p>
+              </div>
+            </div>
+            <p class="safety-note">Always review AI-generated code before using it. CodeCraft never runs the code it creates.</p>
+          </section>
+        </section>
+
+        <section class="examples" aria-labelledby="examples-title">
+          <div class="examples-title-row">
+            <h2 id="examples-title">NEED A STARTING POINT?</h2>
+            <span>Try one of these</span>
+          </div>
+          <div class="example-list">
+            <button class="example-chip" type="button" data-prompt="Create a Python program that asks for my name and greets me personally.">👋 <span>A friendly greeting</span></button>
+            <button class="example-chip" type="button" data-prompt="Create a Python function that checks whether a word is a palindrome, ignoring spaces and capitalization.">🔁 <span>Check a palindrome</span></button>
+            <button class="example-chip" type="button" data-prompt="Build a simple HTML page with a button that changes the background color when clicked.">🎨 <span>A color-changing page</span></button>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <span>Made for curious minds <span class="footer-heart">♥</span></span>
+        <span>Learn by building, one prompt at a time.</span>
+      </footer>
+    </div>
+    <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+  </body>
+</html>
